@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "taskId": "PUBLISH-V1",
+  "status": "planned",
+  "branch": null,
+  "worktree": null,
+  "headSha": "66d9edca4746517e377f5f3ae4ec2a9d16f9184b",
+  "checkpointSha": null,
+  "checkpointSourceHash": null,
+  "dailyPlan": "2026-08-17",
+  "leaseGeneration": 0,
+  "activeLeaseTokenHash": null,
+  "worktreeId": null,
+  "verificationRounds": 0,
+  "verificationMode": "task",
+  "verificationBaseSha": "66d9edca4746517e377f5f3ae4ec2a9d16f9184b",
+  "verifiedSourceHash": null,
+  "verifiedReceipt": null,
+  "integrationReceipt": null,
+  "latestCommandRun": null,
+  "plannedSpecHash": "72885a746a5282c488d2b7d336f5a4ee53ae1aa50e720ba105488afb58b0996f",
+  "gates": {
+    "contract": {
+      "status": "pending"
+    },
+    "postdeploy": {
+      "status": "pending"
+    },
+    "visual": {
+      "status": "pending"
+    },
+    "merge": {
+      "status": "pending"
+    },
+    "release": {
+      "status": "pending"
+    },
+    "code": {
+      "status": "pending"
+    },
+    "scope": {
+      "status": "pending"
+    },
+    "ready": {
+      "status": "pending"
+    }
+  },
+  "nextStep": "Commit planning metadata, create/select the task worktree, and run start.",
+  "decisions": [],
+  "avoid": [],
+  "updatedAt": "2026-08-17T11:22:38+00:00"
+}

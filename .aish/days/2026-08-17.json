@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-08-17",
+  "status": "planned",
+  "createdAt": "2026-08-17T11:22:38+00:00",
+  "budget": {
+    "maxUnits": 6,
+    "maxTasks": 3,
+    "maxConcurrentWriters": 2,
+    "maxGlobalTasks": 1
+  },
+  "taskIds": [
+    "PUBLISH-V1"
+  ],
+  "taskSpecHashes": {
+    "PUBLISH-V1": "72885a746a5282c488d2b7d336f5a4ee53ae1aa50e720ba105488afb58b0996f"
+  },
+  "totalUnits": 3,
+  "globalTaskCount": 1,
+  "notes": "Build and publish only the encrypted preview artifact; no browser UI and no plaintext deck in the public repo."
+}

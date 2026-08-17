@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "id": "PUBLISH-V1",
+  "title": "Build encrypted GitHub Pages artifact",
+  "type": "global-design",
+  "risk": "medium",
+  "outcome": "Create a static password-gated publishing artifact that decrypts to the exact approved Hissen decision deck while keeping plaintext content and the password out of the repository.",
+  "nonGoals": [
+    "Enterprise authentication, user accounts, access logs, or server-side authorization.",
+    "Changes to presentation content or visual design."
+  ],
+  "requirementRevision": 1,
+  "workloadUnits": 3,
+  "createdAt": "2026-08-17T11:22:25+00:00",
+  "scope": {
+    "baseSha": "66d9edca4746517e377f5f3ae4ec2a9d16f9184b",
+    "allow": [
+      "index.html",
+      "version.json",
+      ".nojekyll",
+      "assets/**",
+      "images/**",
+      "scripts/**"
+    ],
+    "deny": [
+      ".env*",
+      "**/.env*",
+      "**/secrets/**",
+      "**/*secret*",
+      "**/*credential*",
+      "plaintext/**"
+    ],
+    "routes": [
+      "/"
+    ],
+    "touchesGlobal": true,
+    "exclusiveResources": [
+      "protected-deck-shell",
+      "route:/"
+    ]
+  },
+  "limits": {
+    "maxFilesChanged": 8,
+    "maxAddedLines": 400,
+    "maxChangedLines": 600,
+    "maxRoutes": 3,
+    "timeoutMinutes": 45,
+    "checkpointMinutes": 30,
+    "handoffMinutes": 90,
+    "maxFixRounds": 3
+  },
+  "acceptance": {
+    "assertions": [
+      "The repository index contains a PBKDF2 and AES-GCM encrypted payload but no plaintext deck marker.",
+      "The agreed password decrypts the payload to the exact approved source-deck SHA-256.",
+      "An incorrect password cannot decrypt the payload and leaves the access shell in an error state.",
+      "All local presentation dependencies are present under assets and images.",
+      "The access shell is non-indexable, keyboard-operable, and clearly labeled as an internal decision presentation."
+    ],
+    "commands": [
+      {
+        "name": "acceptance-1",
+        "argv": [
+          "node",
+          "scripts/verify-artifact.mjs"
+        ]
+      }
+    ],
+    "requiredGates": [
+      "scope",
+      "code",
+      "contract",
+      "visual"
+    ],
+    "visual": {
+      "routes": [
+        "/"
+      ],
+      "viewports": [
+        "mobile",
+        "tablet",
+        "desktop"
+      ],
+      "humanBaselineRequired": false
+    }
+  }
+}
