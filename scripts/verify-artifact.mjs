@@ -36,8 +36,8 @@ async function derive(password) {
   );
 }
 
-if (!process.env.DECK_PASSWORD) fail('DECK_PASSWORD is required for the cryptographic round-trip check.');
-const key = await derive(process.env.DECK_PASSWORD);
+if (!process.env.DECK_UNLOCK) fail('DECK_UNLOCK is required for the cryptographic round-trip check.');
+const key = await derive(process.env.DECK_UNLOCK);
 const plaintext = Buffer.from(await webcrypto.subtle.decrypt(
   { name: 'AES-GCM', iv: Buffer.from(payload.iv, 'base64') },
   key,
@@ -49,7 +49,7 @@ if (!plaintext.includes(Buffer.from('<section class="slide"'))) fail('Decrypted 
 
 let wrongPasswordRejected = false;
 try {
-  const wrongKey = await derive(`${process.env.DECK_PASSWORD}-incorrect`);
+  const wrongKey = await derive(`${process.env.DECK_UNLOCK}-incorrect`);
   await webcrypto.subtle.decrypt(
     { name: 'AES-GCM', iv: Buffer.from(payload.iv, 'base64') },
     wrongKey,
