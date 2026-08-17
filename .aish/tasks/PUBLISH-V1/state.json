@@ -4,12 +4,12 @@
   "status": "human_gate",
   "branch": "task/PUBLISH-V1",
   "worktree": "/Users/charli/.codex/visualizations/2026/08/12/019ff412-1435-7263-861f-cf0ed2f773ee/hissen-client-decision-deck-publish-PUBLISH-V1",
-  "headSha": "89b7eb888ef0c92e79dc229b3388a5f10fb16bd3",
+  "headSha": "0e97f670e9c1dbd705d57f4ba8252ac38dfe9866",
   "checkpointSha": null,
   "checkpointSourceHash": null,
   "dailyPlan": "2026-08-17",
   "leaseGeneration": 1,
-  "activeLeaseTokenHash": "b13922df3e5b033bcc53ff4c4adcc9b7254469da2b1f9615fe5c64f2922008b2",
+  "activeLeaseTokenHash": null,
   "worktreeId": "ea5bbd5d709c46cdad2da83cee5cd8b415556ee491e635cfb32e929b0a1b6196",
   "verificationRounds": 2,
   "verificationMode": "task",
@@ -90,8 +90,12 @@
       "artifact": null
     }
   },
-  "nextStep": "Obtain and record the named human decision.",
-  "decisions": [],
-  "avoid": [],
-  "updatedAt": "2026-08-17T11:29:21+00:00"
+  "nextStep": "Push main and task/PUBLISH-V1, publish GitHub Pages from the task branch as a review preview, and let the stakeholder inspect it manually before merging.",
+  "decisions": [
+    "Use client-side PBKDF2-SHA-256 plus AES-256-GCM so the public repository does not expose plaintext presentation content."
+  ],
+  "avoid": [
+    "Do not commit the password or plaintext deck, and do not claim enterprise authentication or AISH-verified production status."
+  ],
+  "updatedAt": "2026-08-17T11:29:49+00:00"
 }
