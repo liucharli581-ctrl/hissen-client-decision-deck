@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "taskId": "PUBLISH-V1",
-  "status": "in_progress",
+  "status": "acceptance_commands_passed",
   "branch": "task/PUBLISH-V1",
   "worktree": "/Users/charli/.codex/visualizations/2026/08/12/019ff412-1435-7263-861f-cf0ed2f773ee/hissen-client-decision-deck-publish-PUBLISH-V1",
-  "headSha": "8cdd971021fc232f011f3886b6038eb61aee9cb1",
+  "headSha": "8d9fa45171d2a7fed980801bac91b70b1fd3e7fd",
   "checkpointSha": null,
   "checkpointSourceHash": null,
   "dailyPlan": "2026-08-17",
@@ -18,11 +18,11 @@
   "verifiedReceipt": null,
   "integrationReceipt": null,
   "latestCommandRun": {
-    "status": "failed",
-    "sha": "8cdd971021fc232f011f3886b6038eb61aee9cb1",
-    "sourceHash": "5c534ab41576f465e31188da6f000b24eb51e403274444b002a8f08b4633ff09",
-    "round": 1,
-    "recordedAt": "2026-08-17T11:26:32+00:00"
+    "status": "passed",
+    "sha": "8d9fa45171d2a7fed980801bac91b70b1fd3e7fd",
+    "sourceHash": "e5acd3cb0da0b5c9f66cc1ef1ef710435a62aed113b4fb6f986dab03b9f43082",
+    "round": 2,
+    "recordedAt": "2026-08-17T11:27:36+00:00"
   },
   "plannedSpecHash": "72885a746a5282c488d2b7d336f5a4ee53ae1aa50e720ba105488afb58b0996f",
   "gates": {
@@ -42,16 +42,22 @@
       "status": "pending"
     },
     "code": {
-      "status": "failed",
-      "sha": "8cdd971021fc232f011f3886b6038eb61aee9cb1",
-      "sourceHash": "5c534ab41576f465e31188da6f000b24eb51e403274444b002a8f08b4633ff09",
-      "recordedAt": "2026-08-17T11:26:32+00:00",
+      "status": "passed",
+      "sha": "8d9fa45171d2a7fed980801bac91b70b1fd3e7fd",
+      "sourceHash": "e5acd3cb0da0b5c9f66cc1ef1ef710435a62aed113b4fb6f986dab03b9f43082",
+      "recordedAt": "2026-08-17T11:27:36+00:00",
       "actor": "aish",
-      "summary": "Acceptance round 1 failed.",
+      "summary": "1 deterministic acceptance command(s) passed.",
       "artifact": null
     },
     "scope": {
-      "status": "pending"
+      "status": "passed",
+      "sha": "8d9fa45171d2a7fed980801bac91b70b1fd3e7fd",
+      "sourceHash": "e5acd3cb0da0b5c9f66cc1ef1ef710435a62aed113b4fb6f986dab03b9f43082",
+      "recordedAt": "2026-08-17T11:27:36+00:00",
+      "actor": "aish",
+      "summary": "7 files, +278/-0 lines inside scope.",
+      "artifact": null
     },
     "ready": {
       "status": "passed",
@@ -63,7 +69,7 @@
       "artifact": null
     }
   },
-  "nextStep": "Acceptance round is running; inspect the latest evidence before retrying after interruption.",
+  "nextStep": "Record current contract/visual evidence required by the task, then finish or checkpoint.",
   "decisions": [],
   "avoid": [],
   "updatedAt": "2026-08-17T11:27:36+00:00"
