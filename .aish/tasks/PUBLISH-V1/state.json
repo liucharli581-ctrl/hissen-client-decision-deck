@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "taskId": "PUBLISH-V1",
-  "status": "acceptance_commands_passed",
+  "status": "human_gate",
   "branch": "task/PUBLISH-V1",
   "worktree": "/Users/charli/.codex/visualizations/2026/08/12/019ff412-1435-7263-861f-cf0ed2f773ee/hissen-client-decision-deck-publish-PUBLISH-V1",
-  "headSha": "8d9fa45171d2a7fed980801bac91b70b1fd3e7fd",
+  "headSha": "92031c6c4d7074f6263b311f31ca211b5a64555e",
   "checkpointSha": null,
   "checkpointSourceHash": null,
   "dailyPlan": "2026-08-17",
@@ -33,7 +33,13 @@
       "status": "pending"
     },
     "visual": {
-      "status": "pending"
+      "status": "human_gate",
+      "sha": "92031c6c4d7074f6263b311f31ca211b5a64555e",
+      "sourceHash": "e5acd3cb0da0b5c9f66cc1ef1ef710435a62aed113b4fb6f986dab03b9f43082",
+      "recordedAt": "2026-08-17T11:28:14+00:00",
+      "actor": "agent",
+      "summary": "Visible-browser QA was intentionally not run because the user requested that no browser window or visible UI be controlled; stakeholder visual review remains required.",
+      "artifact": null
     },
     "merge": {
       "status": "pending"
@@ -69,8 +75,8 @@
       "artifact": null
     }
   },
-  "nextStep": "Record current contract/visual evidence required by the task, then finish or checkpoint.",
+  "nextStep": "Obtain and record the named human decision.",
   "decisions": [],
   "avoid": [],
-  "updatedAt": "2026-08-17T11:27:36+00:00"
+  "updatedAt": "2026-08-17T11:28:14+00:00"
 }
