@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "taskId": "PUBLISH-V1",
+  "gate": "contract",
+  "sourceHash": "e5acd3cb0da0b5c9f66cc1ef1ef710435a62aed113b4fb6f986dab03b9f43082",
+  "routes": ["/"],
+  "viewports": ["mobile", "tablet", "desktop"],
+  "checks": [
+    {
+      "name": "encrypted-payload-present",
+      "status": "passed",
+      "detail": "The root artifact contains PBKDF2-SHA-256 metadata and an AES-256-GCM ciphertext payload."
+    },
+    {
+      "name": "plaintext-deck-absent",
+      "status": "passed",
+      "detail": "Static verification found no slide-section markup in the published access shell."
+    },
+    {
+      "name": "cryptographic-round-trip",
+      "status": "passed",
+      "detail": "The agreed unlock phrase decrypted to source SHA-256 a92c67821bfdeeab7e4b891dcbc01758adc1e2c0ed130502d955e026c6185206; an incorrect phrase was rejected."
+    },
+    {
+      "name": "required-assets-present",
+      "status": "passed",
+      "detail": "The deck motion library and representative stock image are present at their referenced relative paths."
+    },
+    {
+      "name": "indexing-disabled",
+      "status": "passed",
+      "detail": "The access shell declares noindex, nofollow, noarchive, nosnippet, and noimageindex."
+    }
+  ]
+}

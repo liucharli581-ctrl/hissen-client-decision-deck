@@ -1,33 +1,60 @@
 {
   "schemaVersion": 1,
   "taskId": "PUBLISH-V1",
-  "status": "planned",
-  "branch": null,
-  "worktree": null,
-  "headSha": "66d9edca4746517e377f5f3ae4ec2a9d16f9184b",
+  "status": "human_gate",
+  "branch": "task/PUBLISH-V1",
+  "worktree": "/Users/charli/.codex/visualizations/2026/08/12/019ff412-1435-7263-861f-cf0ed2f773ee/hissen-client-decision-deck-publish-PUBLISH-V1",
+  "headSha": "0e97f670e9c1dbd705d57f4ba8252ac38dfe9866",
   "checkpointSha": null,
   "checkpointSourceHash": null,
   "dailyPlan": "2026-08-17",
-  "leaseGeneration": 0,
+  "leaseGeneration": 1,
   "activeLeaseTokenHash": null,
-  "worktreeId": null,
-  "verificationRounds": 0,
+  "worktreeId": "ea5bbd5d709c46cdad2da83cee5cd8b415556ee491e635cfb32e929b0a1b6196",
+  "verificationRounds": 2,
   "verificationMode": "task",
   "verificationBaseSha": "66d9edca4746517e377f5f3ae4ec2a9d16f9184b",
   "verifiedSourceHash": null,
   "verifiedReceipt": null,
   "integrationReceipt": null,
-  "latestCommandRun": null,
+  "latestCommandRun": {
+    "status": "passed",
+    "sha": "8d9fa45171d2a7fed980801bac91b70b1fd3e7fd",
+    "sourceHash": "e5acd3cb0da0b5c9f66cc1ef1ef710435a62aed113b4fb6f986dab03b9f43082",
+    "round": 2,
+    "recordedAt": "2026-08-17T11:27:36+00:00"
+  },
   "plannedSpecHash": "72885a746a5282c488d2b7d336f5a4ee53ae1aa50e720ba105488afb58b0996f",
   "gates": {
     "contract": {
-      "status": "pending"
+      "status": "provisional",
+      "sha": "89b7eb888ef0c92e79dc229b3388a5f10fb16bd3",
+      "sourceHash": "e5acd3cb0da0b5c9f66cc1ef1ef710435a62aed113b4fb6f986dab03b9f43082",
+      "recordedAt": "2026-08-17T11:29:21+00:00",
+      "actor": "agent",
+      "summary": "Static contract checks passed: noindex shell, password control, PBKDF2/AES-GCM metadata, required assets, exact source digest, and wrong-password rejection.",
+      "artifact": {
+        "path": "/Users/charli/.codex/visualizations/2026/08/12/019ff412-1435-7263-861f-cf0ed2f773ee/hissen-client-decision-deck-publish-PUBLISH-V1/.aish/tasks/PUBLISH-V1/artifacts/contract-observation.json",
+        "sha256": "d7fd954056adc412d0de761fef1c774e8b7d020ed1617511671d8ad2246d7f01",
+        "bytes": 1239,
+        "repoPath": ".aish/tasks/PUBLISH-V1/artifacts/contract-observation.json",
+        "schema": 1,
+        "boundFiles": [
+          ".aish/tasks/PUBLISH-V1/artifacts/contract-observation.json"
+        ]
+      }
     },
     "postdeploy": {
       "status": "pending"
     },
     "visual": {
-      "status": "pending"
+      "status": "human_gate",
+      "sha": "92031c6c4d7074f6263b311f31ca211b5a64555e",
+      "sourceHash": "e5acd3cb0da0b5c9f66cc1ef1ef710435a62aed113b4fb6f986dab03b9f43082",
+      "recordedAt": "2026-08-17T11:28:14+00:00",
+      "actor": "agent",
+      "summary": "Visible-browser QA was intentionally not run because the user requested that no browser window or visible UI be controlled; stakeholder visual review remains required.",
+      "artifact": null
     },
     "merge": {
       "status": "pending"
@@ -36,17 +63,39 @@
       "status": "pending"
     },
     "code": {
-      "status": "pending"
+      "status": "passed",
+      "sha": "8d9fa45171d2a7fed980801bac91b70b1fd3e7fd",
+      "sourceHash": "e5acd3cb0da0b5c9f66cc1ef1ef710435a62aed113b4fb6f986dab03b9f43082",
+      "recordedAt": "2026-08-17T11:27:36+00:00",
+      "actor": "aish",
+      "summary": "1 deterministic acceptance command(s) passed.",
+      "artifact": null
     },
     "scope": {
-      "status": "pending"
+      "status": "passed",
+      "sha": "8d9fa45171d2a7fed980801bac91b70b1fd3e7fd",
+      "sourceHash": "e5acd3cb0da0b5c9f66cc1ef1ef710435a62aed113b4fb6f986dab03b9f43082",
+      "recordedAt": "2026-08-17T11:27:36+00:00",
+      "actor": "aish",
+      "summary": "7 files, +278/-0 lines inside scope.",
+      "artifact": null
     },
     "ready": {
-      "status": "pending"
+      "status": "passed",
+      "sha": "80d7b5c7a6a000f8d912fc8a8cd557b411e9a69d",
+      "sourceHash": "b6b71fc4831efe9b7aea937da38bfca01a339d9f3b33cf31d10c3b00dfc92073",
+      "recordedAt": "2026-08-17T11:23:04+00:00",
+      "actor": "aish",
+      "summary": "Task, branch, base, daily budget, and local locks are ready.",
+      "artifact": null
     }
   },
-  "nextStep": "Commit planning metadata, create/select the task worktree, and run start.",
-  "decisions": [],
-  "avoid": [],
-  "updatedAt": "2026-08-17T11:22:38+00:00"
+  "nextStep": "Push main and task/PUBLISH-V1, publish GitHub Pages from the task branch as a review preview, and let the stakeholder inspect it manually before merging.",
+  "decisions": [
+    "Use client-side PBKDF2-SHA-256 plus AES-256-GCM so the public repository does not expose plaintext presentation content."
+  ],
+  "avoid": [
+    "Do not commit the password or plaintext deck, and do not claim enterprise authentication or AISH-verified production status."
+  ],
+  "updatedAt": "2026-08-17T11:29:49+00:00"
 }

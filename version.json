@@ -1,0 +1,9 @@
+{
+  "schema": "hissen.protected-deck/v1",
+  "release": "CLIENT-V1-PROTECTED-2026-08-17",
+  "sourceSha256": "a92c67821bfdeeab7e4b891dcbc01758adc1e2c0ed130502d955e026c6185206",
+  "cipher": "AES-256-GCM",
+  "kdf": "PBKDF2-SHA-256",
+  "iterations": 250000,
+  "generatedAt": "2026-08-17T11:25:16.483Z"
+}
