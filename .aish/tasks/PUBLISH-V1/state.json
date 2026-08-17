@@ -4,7 +4,7 @@
   "status": "human_gate",
   "branch": "task/PUBLISH-V1",
   "worktree": "/Users/charli/.codex/visualizations/2026/08/12/019ff412-1435-7263-861f-cf0ed2f773ee/hissen-client-decision-deck-publish-PUBLISH-V1",
-  "headSha": "92031c6c4d7074f6263b311f31ca211b5a64555e",
+  "headSha": "89b7eb888ef0c92e79dc229b3388a5f10fb16bd3",
   "checkpointSha": null,
   "checkpointSourceHash": null,
   "dailyPlan": "2026-08-17",
@@ -27,7 +27,22 @@
   "plannedSpecHash": "72885a746a5282c488d2b7d336f5a4ee53ae1aa50e720ba105488afb58b0996f",
   "gates": {
     "contract": {
-      "status": "pending"
+      "status": "provisional",
+      "sha": "89b7eb888ef0c92e79dc229b3388a5f10fb16bd3",
+      "sourceHash": "e5acd3cb0da0b5c9f66cc1ef1ef710435a62aed113b4fb6f986dab03b9f43082",
+      "recordedAt": "2026-08-17T11:29:21+00:00",
+      "actor": "agent",
+      "summary": "Static contract checks passed: noindex shell, password control, PBKDF2/AES-GCM metadata, required assets, exact source digest, and wrong-password rejection.",
+      "artifact": {
+        "path": "/Users/charli/.codex/visualizations/2026/08/12/019ff412-1435-7263-861f-cf0ed2f773ee/hissen-client-decision-deck-publish-PUBLISH-V1/.aish/tasks/PUBLISH-V1/artifacts/contract-observation.json",
+        "sha256": "d7fd954056adc412d0de761fef1c774e8b7d020ed1617511671d8ad2246d7f01",
+        "bytes": 1239,
+        "repoPath": ".aish/tasks/PUBLISH-V1/artifacts/contract-observation.json",
+        "schema": 1,
+        "boundFiles": [
+          ".aish/tasks/PUBLISH-V1/artifacts/contract-observation.json"
+        ]
+      }
     },
     "postdeploy": {
       "status": "pending"
@@ -78,5 +93,5 @@
   "nextStep": "Obtain and record the named human decision.",
   "decisions": [],
   "avoid": [],
-  "updatedAt": "2026-08-17T11:28:14+00:00"
+  "updatedAt": "2026-08-17T11:29:21+00:00"
 }
