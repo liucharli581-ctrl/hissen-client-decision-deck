@@ -1,0 +1,186 @@
+{
+  "schemaVersion": 1,
+  "harness": {
+    "skillName": "ai-site-harness",
+    "protocolVersion": 3,
+    "scriptSha256": "ff10b923407cfcc0ed60eaa0e098488af88170973d3429aa50175c669c127469"
+  },
+  "projectId": "HISSEN-DECK-PUBLISH",
+  "title": "Hissen Encrypted Client Deck",
+  "status": "active",
+  "goal": "Publish the existing Hissen client decision deck as a password-gated static GitHub Pages preview without exposing the plaintext deck in the public repository.",
+  "goalSummary": [
+    "Publish the existing Hissen client decision deck as a password-gated static GitHub Pages preview without exposing the plaintext deck in the public repository."
+  ],
+  "definitionOfDone": [
+    "The GitHub Pages root serves a password prompt rather than plaintext presentation content.",
+    "The encrypted payload decrypts with the agreed password and reproduces the exact approved source-deck SHA-256.",
+    "The public repository contains no plaintext deck source and all required local presentation assets resolve.",
+    "The online preview returns the expected release version and the encrypted access shell over HTTPS.",
+    "The editable source deck remains unchanged and available as the rollback/source-of-truth artifact."
+  ],
+  "nonGoals": [
+    "Enterprise identity management, server-side authorization, user accounts, or access logs.",
+    "Editing the presentation content or visually re-approving the existing deck.",
+    "Claiming a protected production release without externally signed AISH receipts."
+  ],
+  "guardrails": [
+    "No unapproved production write, destructive migration, payment, or login bypass.",
+    "No AI self-approval of visual baselines or production releases.",
+    "No implementation outside an isolated task branch/worktree.",
+    "Never commit the access password or the plaintext presentation to the public publishing repository.",
+    "Do not control or foreground any browser window during implementation or QA."
+  ],
+  "createdAt": "2026-08-17T11:19:13+00:00",
+  "updatedAt": "2026-08-17T11:19:13+00:00",
+  "baselineSha": "3b93f82f24f710a8a40a30f308e5216df643eace",
+  "defaultBranch": "main",
+  "protectedBranches": [
+    "main",
+    "master"
+  ],
+  "commands": {
+    "install": [],
+    "format": [],
+    "lint": [],
+    "typecheck": [],
+    "unit": [
+      "node",
+      "scripts/verify-artifact.mjs"
+    ],
+    "build": [
+      "node",
+      "scripts/verify-artifact.mjs"
+    ],
+    "preview": [],
+    "contract": [
+      "node",
+      "scripts/verify-artifact.mjs"
+    ],
+    "visual": []
+  },
+  "dailyBudget": {
+    "maxUnits": 6,
+    "maxTasks": 3,
+    "maxConcurrentWriters": 2,
+    "maxGlobalTasks": 1
+  },
+  "taskDefaults": {
+    "maxAssertions": 5,
+    "maxFilesChanged": 8,
+    "maxAddedLines": 400,
+    "maxChangedLines": 600,
+    "maxRoutes": 3,
+    "timeoutMinutes": 45,
+    "checkpointMinutes": 30,
+    "handoffMinutes": 90,
+    "maxFixRounds": 3
+  },
+  "globalPaths": [
+    "index.html",
+    "version.json",
+    "package.json",
+    "package-lock.json",
+    "pnpm-lock.yaml",
+    "yarn.lock",
+    "**/tokens/**",
+    "**/theme/**",
+    "**/global*.css",
+    "**/globals*.css",
+    "**/layout.*",
+    "**/Heading.*",
+    ".github/**",
+    ".openai/**",
+    "*config.*"
+  ],
+  "viewports": [
+    {
+      "name": "mobile",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "name": "tablet",
+      "width": 768,
+      "height": 1024
+    },
+    {
+      "name": "desktop",
+      "width": 1440,
+      "height": 900
+    }
+  ],
+  "previewEnvironment": {
+    "allowedHosts": [
+      "localhost",
+      "127.0.0.1",
+      "liucharli581-ctrl.github.io"
+    ],
+    "forbiddenHosts": [
+      "hissen361.pages.dev"
+    ],
+    "productionWritesAllowed": false
+  },
+  "releasePolicy": {
+    "buildOncePromoteSameArtifact": true,
+    "humanApprovalRequired": true,
+    "requiredQaGates": [
+      "build",
+      "contract",
+      "visual",
+      "accessibility",
+      "links"
+    ],
+    "liveVersionEndpoint": "/version.json",
+    "retainPriorVerifiedArtifact": true
+  },
+  "attestationPolicy": {
+    "ci": {
+      "keyId": null,
+      "publicKeyPath": null,
+      "publicKeySha256": null
+    },
+    "reviewer": {
+      "keyId": null,
+      "publicKeyPath": null,
+      "publicKeySha256": null
+    }
+  },
+  "stages": [
+    {
+      "id": "foundation",
+      "status": "in_progress",
+      "outcome": "A dedicated public publishing repository contains only the encrypted wrapper and required assets.",
+      "doneWhen": [
+        "Repository scope, route, encryption metadata, and static verification commands are baselined.",
+        "Plaintext deck and password are excluded from version control."
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "experience",
+      "status": "planned",
+      "outcome": "A client can unlock the exact presentation using the agreed password while a wrong password fails closed.",
+      "doneWhen": [
+        "Offline cryptographic round-trip matches the approved source SHA-256.",
+        "The access shell is keyboard-usable and explains the static-sharing security boundary."
+      ],
+      "dependencies": [
+        "foundation"
+      ]
+    },
+    {
+      "id": "release",
+      "status": "planned",
+      "outcome": "GitHub Pages serves the encrypted preview at a stable HTTPS URL.",
+      "doneWhen": [
+        "The protected artifact is pushed to the dedicated GitHub repository.",
+        "Background HTTP checks confirm the live URL, release version, and absence of plaintext deck markers.",
+        "The result is handed off as a human-gated online preview rather than an AISH-verified production release."
+      ],
+      "dependencies": [
+        "experience"
+      ]
+    }
+  ]
+}

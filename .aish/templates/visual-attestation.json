@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "taskId": "TASK-ID",
+  "gate": "visual",
+  "sourceHash": "CURRENT-SOURCE-HASH",
+  "routes": ["/affected-route"],
+  "viewports": ["mobile", "tablet", "desktop"],
+  "checks": [
+    {
+      "name": "visual-comparison",
+      "status": "passed",
+      "detail": "Compared with the approved design contract or baseline"
+    }
+  ],
+  "screenshots": [
+    {
+      "route": "/affected-route",
+      "viewport": "mobile",
+      "path": ".aish/tasks/TASK-ID/artifacts/route-mobile.png",
+      "sha256": "ACTUAL-SCREENSHOT-SHA256",
+      "bytes": 1,
+      "mime": "image/png",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "route": "/affected-route",
+      "viewport": "tablet",
+      "path": ".aish/tasks/TASK-ID/artifacts/route-tablet.png",
+      "sha256": "ACTUAL-SCREENSHOT-SHA256",
+      "bytes": 1,
+      "mime": "image/png",
+      "width": 768,
+      "height": 1024
+    },
+    {
+      "route": "/affected-route",
+      "viewport": "desktop",
+      "path": ".aish/tasks/TASK-ID/artifacts/route-desktop.png",
+      "sha256": "ACTUAL-SCREENSHOT-SHA256",
+      "bytes": 1,
+      "mime": "image/png",
+      "width": 1440,
+      "height": 900
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "kind": "aish.release-verification/v1",
+  "projectId": "PROJECT-ID",
+  "releaseId": "RELEASE-ID",
+  "sourceSha": "FINAL-DEFAULT-COMMIT-SHA",
+  "sourceHash": "FINAL-SOURCE-SHA256",
+  "artifactDigest": "sha256:ARTIFACT-SHA256",
+  "artifactBytes": 1,
+  "designContractHash": "DESIGN-CONTRACT-SHA256",
+  "includedTasks": [],
+  "buildArgv": [],
+  "environmentClass": "protected-ci",
+  "qaGates": {
+    "build": "passed",
+    "contract": "passed",
+    "visual": "passed",
+    "accessibility": "passed",
+    "links": "passed"
+  },
+  "routes": ["/"],
+  "viewports": ["mobile", "tablet", "desktop"],
+  "issuer": "protected-release-workflow",
+  "runId": "CI-RUN-ID",
+  "nonce": "UNIQUE-RANDOM-NONCE",
+  "issuedAt": "2026-01-01T00:00:00+00:00",
+  "expiresAt": "2026-01-01T01:00:00+00:00",
+  "signer": {"role": "ci", "keyId": "CI-KEY-ID"}
+}

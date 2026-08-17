@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "releaseId": null,
+  "status": "draft",
+  "createdAt": null,
+  "source": {
+    "branch": "main",
+    "sha": null
+  },
+  "artifact": {
+    "uri": null,
+    "digest": null,
+    "builtOnce": null
+  },
+  "releaseVerificationReceipt": null,
+  "designContractHash": null,
+  "includedTasks": [],
+  "priorVerifiedReleaseId": null,
+  "approvals": [],
+  "promotions": [],
+  "liveVersion": null,
+  "postDeploy": null,
+  "rollback": {
+    "targetReleaseId": null,
+    "tested": false,
+    "status": "not_needed"
+  }
+}

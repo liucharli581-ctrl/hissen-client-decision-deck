@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aish.local/schema/program.json",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "harness",
+    "projectId",
+    "title",
+    "status",
+    "goal",
+    "definitionOfDone",
+    "nonGoals",
+    "guardrails",
+    "defaultBranch",
+    "protectedBranches",
+    "commands",
+    "dailyBudget",
+    "taskDefaults",
+    "globalPaths",
+    "viewports",
+    "previewEnvironment",
+    "releasePolicy",
+    "attestationPolicy",
+    "stages"
+  ],
+  "properties": {
+    "schemaVersion": {"const": 1},
+    "harness": {
+      "type": "object",
+      "required": ["skillName", "protocolVersion", "scriptSha256"],
+      "properties": {
+        "skillName": {"const": "ai-site-harness"},
+        "protocolVersion": {"const": 3},
+        "scriptSha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      },
+      "additionalProperties": false
+    },
+    "projectId": {"type": "string", "minLength": 1},
+    "title": {"type": "string", "minLength": 1},
+    "status": {"enum": ["draft", "active", "human_gate", "verified", "archived"]},
+    "goal": {"type": "string", "minLength": 1},
+    "definitionOfDone": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+    "nonGoals": {"type": "array", "items": {"type": "string", "minLength": 1}},
+    "guardrails": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+    "defaultBranch": {"type": "string", "minLength": 1},
+    "protectedBranches": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+    "commands": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": {"type": "string", "minLength": 1}
+      }
+    },
+    "dailyBudget": {
+      "type": "object",
+      "required": ["maxUnits", "maxTasks", "maxConcurrentWriters", "maxGlobalTasks"]
+    },
+    "taskDefaults": {"type": "object"},
+    "globalPaths": {"type": "array", "items": {"type": "string"}},
+    "viewports": {"type": "array", "minItems": 1},
+    "previewEnvironment": {
+      "type": "object",
+      "required": ["allowedHosts", "forbiddenHosts", "productionWritesAllowed"],
+      "properties": {
+        "allowedHosts": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+        "forbiddenHosts": {"type": "array", "items": {"type": "string", "minLength": 1}},
+        "productionWritesAllowed": {"const": false}
+      },
+      "additionalProperties": false
+    },
+    "releasePolicy": {
+      "type": "object",
+      "required": ["buildOncePromoteSameArtifact", "humanApprovalRequired", "requiredQaGates"],
+      "properties": {
+        "requiredQaGates": {
+          "type": "array",
+          "minItems": 5,
+          "uniqueItems": true,
+          "items": {"type": "string"}
+        }
+      }
+    },
+    "attestationPolicy": {
+      "type": "object",
+      "required": ["ci", "reviewer"],
+      "properties": {
+        "ci": {
+          "type": "object",
+          "required": ["keyId", "publicKeyPath", "publicKeySha256"],
+          "properties": {
+            "keyId": {},
+            "publicKeyPath": {},
+            "publicKeySha256": {}
+          },
+          "additionalProperties": false
+        },
+        "reviewer": {
+          "type": "object",
+          "required": ["keyId", "publicKeyPath", "publicKeySha256"],
+          "properties": {
+            "keyId": {},
+            "publicKeyPath": {},
+            "publicKeySha256": {}
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "stages": {"type": "array", "minItems": 1}
+  },
+  "additionalProperties": true
+}

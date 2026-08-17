@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "kind": "aish.task-verification/v1",
+  "projectId": "PROJECT-ID",
+  "taskId": "TASK-ID",
+  "requirementRevision": 1,
+  "specHash": "SPEC-SHA256",
+  "sourceSha": "SOURCE-COMMIT-SHA",
+  "sourceHash": "SOURCE-TREE-SHA256",
+  "requiredGates": {
+    "scope": "passed",
+    "code": "passed",
+    "contract": "passed",
+    "visual": "passed"
+  },
+  "commandResultsDigest": "COMMAND-RESULTS-SHA256",
+  "gateArtifacts": [
+    {"gate": "contract", "path": ".aish/tasks/TASK-ID/artifacts/contract.json", "sha256": "ARTIFACT-SHA256"},
+    {"gate": "visual", "path": ".aish/tasks/TASK-ID/artifacts/visual.json", "sha256": "ARTIFACT-SHA256"}
+  ],
+  "issuer": "protected-ci-workflow",
+  "runId": "CI-RUN-ID",
+  "nonce": "UNIQUE-RANDOM-NONCE",
+  "issuedAt": "2026-01-01T00:00:00+00:00",
+  "expiresAt": "2026-01-01T01:00:00+00:00",
+  "signer": {"role": "ci", "keyId": "CI-KEY-ID"}
+}

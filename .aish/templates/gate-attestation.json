@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "taskId": "TASK-ID",
+  "gate": "contract",
+  "sourceHash": "CURRENT-SOURCE-HASH",
+  "routes": ["/affected-route"],
+  "viewports": ["mobile", "tablet", "desktop"],
+  "checks": [
+    {
+      "name": "machine-readable-check-name",
+      "status": "passed",
+      "detail": "Evidence summary"
+    }
+  ]
+}
+

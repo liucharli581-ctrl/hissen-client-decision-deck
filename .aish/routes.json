@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "baseUrl": "https://liucharli581-ctrl.github.io/hissen-client-decision-deck/",
+  "routeFamilies": [
+    {
+      "id": "protected-deck",
+      "description": "Single encrypted access shell that unlocks the presentation in place."
+    }
+  ],
+  "routes": [
+    {
+      "path": "/",
+      "family": "protected-deck",
+      "indexable": false,
+      "critical": true
+    }
+  ],
+  "criticalJourneys": [
+    {
+      "id": "unlock-deck",
+      "steps": ["Open root URL", "Enter password", "Submit", "Decrypt and render exact deck"]
+    },
+    {
+      "id": "reject-wrong-password",
+      "steps": ["Open root URL", "Enter incorrect password", "Submit", "Remain on access shell with error"]
+    }
+  ],
+  "representativeMatrix": [
+    {"route": "/", "viewports": ["mobile", "tablet", "desktop"]}
+  ],
+  "updatedAt": "2026-08-17T11:25:00+00:00"
+}

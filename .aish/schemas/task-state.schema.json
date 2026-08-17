@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aish.local/schema/task-state.json",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "taskId",
+    "status",
+    "headSha",
+    "verificationRounds",
+    "verificationMode",
+    "verificationBaseSha",
+    "gates",
+    "nextStep",
+    "updatedAt"
+  ],
+  "properties": {
+    "schemaVersion": {"const": 1},
+    "taskId": {"type": "string", "pattern": "^[A-Z0-9][A-Z0-9_-]{2,63}$"},
+    "status": {
+      "enum": [
+        "draft",
+        "planned",
+        "in_progress",
+        "checkpointed",
+        "integration_in_progress",
+        "integration_checkpointed",
+        "acceptance_commands_passed",
+        "human_gate",
+        "blocked",
+        "verified"
+      ]
+    },
+    "verificationRounds": {"type": "integer", "minimum": 0},
+    "verificationMode": {"enum": ["task", "integration"]},
+    "verificationBaseSha": {"type": "string"},
+    "leaseGeneration": {"type": "integer", "minimum": 0},
+    "worktreeId": {},
+    "checkpointSourceHash": {},
+    "verifiedReceipt": {},
+    "integrationReceipt": {},
+    "gates": {"type": "object"},
+    "nextStep": {"type": "string"},
+    "updatedAt": {"type": "string"}
+  },
+  "additionalProperties": true
+}

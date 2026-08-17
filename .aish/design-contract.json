@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "status": "adapted",
+  "brand": {
+    "principles": [
+      "Swiss International Style: strict grid, neutral sans-serif typography, generous white space, and IKB blue accents.",
+      "The password shell feels like the first slide of the existing decision deck, not a consumer login product.",
+      "Chinese-first wording with restrained English labels for presentation continuity."
+    ],
+    "forbiddenPatterns": [
+      "Gradients, glassmorphism, drop shadows, decorative rounded cards, emoji icons, or stock-login illustrations.",
+      "Copy implying official 361 degree ownership, global authorization, or enterprise-grade authentication."
+    ]
+  },
+  "tokens": {
+    "sourceFiles": ["index.html"],
+    "color": {
+      "paper": "#f4f4f1",
+      "ink": "#0a0a0a",
+      "muted": "#717171",
+      "line": "#c9c9c4",
+      "ikb": "#1238b0",
+      "error": "#b3261e"
+    },
+    "typography": {
+      "families": {"sans": "Arial, Helvetica, sans-serif", "mono": "ui-monospace, SFMono-Regular, Menlo, monospace"},
+      "weights": [400, 600, 700],
+      "scale": {"label": "12px", "body": "16px", "title": "clamp(40px, 7vw, 92px)"},
+      "lineHeights": {"tight": 0.96, "body": 1.55}
+    },
+    "spacing": {"xs": "8px", "sm": "16px", "md": "24px", "lg": "48px", "xl": "72px"},
+    "radii": {"control": "0px"},
+    "shadows": {"none": "none"},
+    "motion": {"fast": "160ms", "normal": "260ms", "reduced": "0ms"},
+    "breakpoints": {
+      "mobile": 390,
+      "tablet": 768,
+      "desktop": 1440
+    }
+  },
+  "headingContract": {
+    "componentPaths": ["index.html"],
+    "fixtureRoute": "/",
+    "exactlyOneVisibleNonEmptyH1": true,
+    "semanticAndVisualLevelsSeparate": true,
+    "pageLevelFontSizeOverridesAllowed": false,
+    "defaultComputedSizeOrder": ["h1", "h2", "h3", "h4"]
+  },
+  "components": {
+    "primitivePaths": ["index.html"],
+    "sharedPaths": ["index.html"],
+    "allowedVariants": {"accessShell": ["default", "error", "unlocking"]}
+  },
+  "visualBaseline": {
+    "location": null,
+    "approvalOwner": "Hissen project stakeholder",
+    "animationsDisabled": true,
+    "stableDataRequired": true
+  },
+  "updatedAt": "2026-08-17T11:25:00+00:00"
+}

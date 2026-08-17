@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aish.local/schema/task-verification-receipt.json",
+  "type": "object",
+  "required": [
+    "schemaVersion", "kind", "projectId", "taskId", "requirementRevision",
+    "specHash", "sourceSha", "sourceHash", "requiredGates",
+    "commandResultsDigest", "gateArtifacts", "issuer", "runId", "nonce",
+    "issuedAt", "expiresAt", "signer"
+  ],
+  "properties": {
+    "schemaVersion": {"const": 1},
+    "kind": {"const": "aish.task-verification/v1"},
+    "projectId": {"type": "string", "minLength": 1},
+    "taskId": {"type": "string", "pattern": "^[A-Z0-9][A-Z0-9_-]{2,63}$"},
+    "requirementRevision": {"type": "integer", "minimum": 1},
+    "specHash": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "sourceSha": {"type": "string", "pattern": "^[0-9a-f]{40,64}$"},
+    "sourceHash": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "requiredGates": {"type": "object", "additionalProperties": {"const": "passed"}},
+    "commandResultsDigest": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "gateArtifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["gate", "path", "sha256"],
+        "properties": {
+          "gate": {"enum": ["contract", "visual"]},
+          "path": {"type": "string", "minLength": 1},
+          "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "issuer": {"type": "string", "minLength": 1},
+    "runId": {"type": "string", "minLength": 1},
+    "nonce": {"type": "string", "minLength": 16},
+    "issuedAt": {"type": "string", "minLength": 1},
+    "expiresAt": {"type": "string", "minLength": 1},
+    "signer": {
+      "type": "object",
+      "required": ["role", "keyId"],
+      "properties": {
+        "role": {"enum": ["ci", "reviewer"]},
+        "keyId": {"type": "string", "minLength": 1}
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

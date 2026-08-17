@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "kind": "aish.integration/v1",
+  "projectId": "PROJECT-ID",
+  "taskId": "TASK-ID",
+  "requirementRevision": 1,
+  "specHash": "SPEC-SHA256",
+  "taskVerificationReceiptSha256": "TASK-RECEIPT-SHA256",
+  "targetBranch": "main",
+  "integratedCommitSha": "MERGE-OR-SQUASH-COMMIT-SHA",
+  "integratedSourceHash": "INTEGRATED-SOURCE-SHA256",
+  "providerMergeId": "MERGE-QUEUE-ID",
+  "issuer": "protected-merge-queue",
+  "runId": "CI-RUN-ID",
+  "nonce": "UNIQUE-RANDOM-NONCE",
+  "issuedAt": "2026-01-01T00:00:00+00:00",
+  "expiresAt": "2026-01-01T01:00:00+00:00",
+  "signer": {"role": "ci", "keyId": "CI-KEY-ID"}
+}
